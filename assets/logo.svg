@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="#12161c" stroke="#2a3038" stroke-width="2"/>
+  <!-- the provenance path: node —edge→ node —edge→ node, ending at the answer -->
+  <line x1="34" y1="40" x2="64" y2="64" stroke="#e3b341" stroke-width="5" stroke-linecap="round"/>
+  <line x1="64" y1="64" x2="34" y2="88" stroke="#e3b341" stroke-width="5" stroke-linecap="round"/>
+  <line x1="64" y1="64" x2="94" y2="64" stroke="#3fb950" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="34" cy="40" r="10" fill="#12161c" stroke="#e3b341" stroke-width="5"/>
+  <circle cx="34" cy="88" r="10" fill="#12161c" stroke="#e3b341" stroke-width="5"/>
+  <circle cx="64" cy="64" r="10" fill="#12161c" stroke="#e3b341" stroke-width="5"/>
+  <!-- the answer node, reached by the walk -->
+  <circle cx="94" cy="64" r="12" fill="#3fb950"/>
+  <path d="M89 64 L93 68 L100 60" fill="none" stroke="#12161c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

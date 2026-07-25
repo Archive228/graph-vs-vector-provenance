@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">
+  <rect x="1" y="1" width="898" height="428" rx="12" fill="#12161c" stroke="#2a3038"/>
+  <rect x="1" y="1" width="898" height="40" rx="12" fill="#1b212a"/>
+  <rect x="1" y="28" width="898" height="13" fill="#1b212a"/>
+  <line x1="1" y1="41" x2="899" y2="41" stroke="#2a3038"/>
+  <circle cx="24" cy="21" r="6" fill="#ff5f56"/>
+  <circle cx="44" cy="21" r="6" fill="#ffbd2e"/>
+  <circle cx="64" cy="21" r="6" fill="#27c93f"/>
+  <text x="88" y="26" fill="#8b949e" font-size="13">graph-vs-vector-provenance — ./run.sh</text>
+  <g font-size="14">
+    <text x="24" y="72"><tspan fill="#7ee787">$</tspan> <tspan fill="#e6edf3">./run.sh</tspan></text>
+    <text x="24" y="94" fill="#6e7681">question  What is the capital of the country where the founder of ACME was born?</text>
+    <text x="24" y="114"><tspan fill="#6e7681">gold  </tspan><tspan fill="#c9d1d9">London</tspan>   <tspan fill="#6e7681">·  retriever  local bag-of-words cosine (offline, deterministic)</tspan></text>
+    <text x="24" y="134" fill="#6e7681">──────────────────────────────────────────────────────────────</text>
+    <text x="24" y="162"><tspan fill="#ffa657" font-weight="bold">VECTOR</tspan>   top-1 chunk c4  (cos=0.32)</text>
+    <text x="90" y="184" fill="#8b949e" font-style="italic">"ACME Corporation raised its startup capital ... based in Paris."</text>
+    <text x="90" y="206"><tspan fill="#c9d1d9">extracted answer: </tspan><tspan fill="#f85149" font-weight="bold">Paris   ✗</tspan></text>
+    <text x="90" y="226" fill="#6e7681">the chunk that names London (c3) ranked 2 — never retrieved</text>
+    <text x="24" y="256"><tspan fill="#3fb950" font-weight="bold">GRAPH</tspan>    answer: <tspan fill="#3fb950" font-weight="bold">London   ✓</tspan></text>
+    <text x="90" y="278"><tspan fill="#c9d1d9">path: </tspan><tspan fill="#e3b341">ACME</tspan><tspan fill="#6e7681"> —founded_by→ </tspan><tspan fill="#e3b341">Ada Lovelace</tspan><tspan fill="#6e7681"> —born_in→ </tspan><tspan fill="#e3b341">England</tspan><tspan fill="#6e7681"> —capital_of→ </tspan><tspan fill="#3fb950">London</tspan></text>
+    <text x="90" y="300" fill="#6e7681">provenance: 3 edges, 4 nodes, shortest walk — a fully auditable path</text>
+    <text x="24" y="330" fill="#6e7681">──────────────────────────────────────────────────────────────</text>
+    <text x="24" y="358"><tspan fill="#c9d1d9">result   </tspan><tspan fill="#ffa657">vector similar-but-wrong</tspan><tspan fill="#6e7681"> · </tspan><tspan fill="#3fb950" font-weight="bold">graph correct + provenance</tspan></text>
+    <text x="24" y="384" fill="#6e7681">the answer isn't in any single chunk — no top-k retriever can assemble it</text>
+  </g>
+</svg>
